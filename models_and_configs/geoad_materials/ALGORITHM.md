@@ -2,7 +2,7 @@
 
 ## Task
 
-Given one structured PHMSA incident record, predict which of six reported cause classes the incident belongs to. Because the 13 input features include `ACCIDENT_PSIG`, `MOP_PSIG`, and `PRESSURE_RATIO`, this is a **post-incident cause diagnosis** task rather than real-time sensor leak detection or early warning.
+Given one structured PHMSA incident record, predict which of six reported cause classes the incident belongs to. Because the 13 input features include `ACCIDENT_PSIG`, `MOP_PSIG`, and `PRESSURE_RATIO`, the model supports **post-incident cause diagnosis**; real-time sensor leak detection and early warning are distinct tasks.
 
 ## Components
 

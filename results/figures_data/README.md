@@ -24,6 +24,6 @@ All CSV and JSON files in this directory contain verified, recomputed values use
 
 ## Reporting Guidelines
 
-1. Always report harmful revisions alongside net gains when plotting repair policy trade-offs.
+1. Report net gains and harmful revisions together to characterize repair policy trade-offs.
 2. Keep the 6,417-record classifier evaluation (1968–2023) and the 542/582-record historical replay (2025–2026) under their separate cohort axes.
 3. TreeSHAP explains the CatBoost classification backbone, while decision traces document the repair policy.

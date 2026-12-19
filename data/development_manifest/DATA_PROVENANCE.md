@@ -4,7 +4,7 @@
 Administration (PHMSA) pipeline incident and hazardous-liquid accident files:
 https://www.phmsa.dot.gov/data-and-statistics/pipeline/source-data
 
-The repository does **not** redistribute the complete original PHMSA raw dumps.
+The repository shares curated research records; complete original PHMSA files are available from the authoritative source above.
 The United States Department of Transportation generally supports public reuse
 and redissemination of government-produced data; these original government data
 are not claimed as exclusive intellectual property of the GeoAgent team.
@@ -26,6 +26,5 @@ inputs, six-class labels, accident-group IDs, and the three split roles. The
 labels are **not included**. Other retrospective input/evaluation rows are
 separately located in `data/feedback_replay/`, with their own year scopes.
 
-A full byte-for-byte rebuild from newly downloaded PHMSA source snapshots was
-**not executed** in the release audit. Consult `docs/DATA_AND_BASELINE_RIGHTS.md`
+The release audit verifies the curated research artifacts. A full byte-for-byte rebuild from newly downloaded PHMSA source snapshots remains outside the completed audit scope. Consult `docs/DATA_AND_BASELINE_RIGHTS.md`
 for complete source, rights and redistribution-scope notes.

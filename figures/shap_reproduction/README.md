@@ -21,4 +21,4 @@ To rerun full frozen CatBoost/TreeSHAP verification (also writes into the Git-ig
 python figures/shap_reproduction/scripts/verify_reproduction.py --out figures/shap_reproduction/generated/full_verification.json
 ```
 
-This result applies to the frozen classifier backbone, not an explanation of the feedback gate. The provided originals are `figures/SHAP_class_feature_importance_heatmap.pdf` and `figures/SHAP_instance_panels.pdf`; publication figure captions and exact typesetting remain the author's responsibility.
+These attributions explain the frozen classifier backbone; structured decision traces document the feedback gate. The provided originals are `figures/SHAP_class_feature_importance_heatmap.pdf` and `figures/SHAP_instance_panels.pdf`; publication figure captions and exact typesetting remain the author's responsibility.

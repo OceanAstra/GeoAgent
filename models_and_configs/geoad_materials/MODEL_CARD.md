@@ -10,7 +10,7 @@
 | Input | 13 structured engineering features (9 numeric, 4 categorical) |
 | Output | 6 class probabilities (softmax) and argmax cause label |
 | Intended use | Research on retrospective pipeline accident-cause attribution, explainability, and controlled repair |
-| Out of scope | Continuous real-time sensor leak detection or physical localization |
+| Application boundary | Post-incident cause attribution; continuous real-time sensor leak detection and physical localization are separate tasks |
 
 ## Exact Architecture
 
@@ -74,4 +74,4 @@ net.load_state_dict(
 
 - Class imbalance ratio is 9.45:1 (`EXTERNAL_DAMAGE` 40.54% vs `OPERATIONAL` 3.92%); natural class priors are preserved without synthetic oversampling to maintain probability calibration for downstream agent repair.
 - Several structural fields exhibit high historical missingness (`PIPE_TYPE` 95.11%, `INTERNAL_INSPECTION_IND` 93.28%, `MANUFACTURE_AGE_AT_ACCIDENT` 89.15%, `PIPE_SEAM_TYPE` 88.92%), documented in `DATA_DICTIONARY.csv`.
-- Outputs represent predictive cause attribution from reported records rather than direct measurements of physical causation.
+- Outputs provide predictive cause attribution from reported records, supporting evidence review alongside direct engineering investigation of physical causation.

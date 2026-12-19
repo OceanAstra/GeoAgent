@@ -2,4 +2,4 @@
 
 The agent workflow evaluated in the manuscript is the **P23 historical feedback replay** implemented in `agent/feedback/p23_feedback_replay.py` (together with `p22_frozen_reference.py` and the conditional-memory variant in `p24_conditional_repair.py`). It operates on frozen six-class classifier probabilities, fixed auxiliary candidate heads, historical annual feedback windows, and a conservative KEEP-or-REPAIR gate.
 
-Separate internal prototype branches (such as exploratory web/service wrappers) are intentionally excluded from this publication-oriented repository so that every included module maps directly to the reproducible experiments reported in the manuscript.
+The publication-oriented repository focuses on modules supporting the manuscript experiments. Separate exploratory web/service prototypes remain outside this research release.

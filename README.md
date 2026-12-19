@@ -1,8 +1,10 @@
 # GeoAgent
 
-**Code, frozen weights, and reproducibility archive for the manuscript:**
+**Research code, trained models, and reproducibility resources for interpretable pipeline accident analysis.**
 
-> **Towards Interpretable Agent-Based Oil Pipeline Anomaly Detection**
+Current manuscript title:
+
+> **An Interpretable Agent-Based Method for Oil and Gas Pipeline Anomaly Detection**
 
 GeoAgent is a unified, deterministic, interpretable algorithmic agent for **six-class pipeline accident-cause classification and controlled repair** on structured PHMSA incident records. Its classification module combines a three-model CatBoost ensemble with geometry-aware dual-view residual correction (engineering-rule indicators anchored against learned class probabilities). On top of frozen class probabilities, the agent reviews each prediction, generates candidate alternatives, scores repairs using historical feedback, and applies a conservative **KEEP-or-REPAIR** gate. TreeSHAP explains the CatBoost classification backbone, while structured decision logs trace every candidate evaluation and final action.
 
@@ -13,7 +15,7 @@ GeoAgent is a unified, deterministic, interpretable algorithmic agent for **six-
 | Evaluation | Cohort | Key Metrics |
 |---|---|---|
 | **Dual-View Classifier** | 6,417 PHMSA development-confirmation records (1968–2023) | Accuracy **71.59%**, Macro-F1 **58.63%**, Weighted-F1 **69.41%**; leads all 8 adapted external baselines across all three overall metrics and 5 of 6 cause classes |
-| **Full GeoAgent Workflow** | 2025 historical replay (542 records) | Accuracy **61.81% → 64.02%** (+2.21 pp, McNemar $p = 4.88 \times 10^{-4}$), Macro-F1 **35.64% → 39.27%** (+3.64 pp); **12/12 revisions correct (100.0% repair precision), 0 harmful revisions**, changing only **2.21%** of records |
+| **Full GeoAgent Workflow** | 2025 historical replay (542 records) | Accuracy **61.81% → 64.02%** (+2.21 pp, McNemar $p = 4.88 \times 10^{-4}$), Macro-F1 **35.64% → 39.27%** (+3.64 pp); **12/12 revisions correct (100.0% repair precision), 0 harmful revisions**, with targeted intervention on **2.21%** of records |
 | **Follow-Up Replay** | 2026 historical replay (40 records) | Accuracy **55.00% → 60.00%**, Macro-F1 **28.71% → 35.66%**; **2/2 revisions correct, 0 harms** (pooled 2025–2026: **14/14 correct, 0 harms**) |
 
 > **Protocol note:** The 6,417-record classification evaluation (1968–2023) and the 1,160-record historical feedback replay (2024–2026; 578 fit / 542 main / 40 follow-up) are temporally disjoint cohorts with zero shared record IDs or accident groups; their metrics are reported under their respective protocols.
@@ -113,7 +115,7 @@ python -m unittest discover -s agent/feedback -p "test_p23.py" -v
 | Frozen classifier forward pass (`.cbm` + `.pt`) | **Verified** | 6,417/6,417 rows, 100.00% argmax agreement, max $\|\Delta p\| = 1.79 \times 10^{-7}$ |
 | Historical feedback replay (`P23` & `P24`) | **Verified** | 582/582 exact row-level match across all 10 policy columns in `PREDICTIONS_582.csv` |
 | TreeSHAP figures & additivity check | **Verified** | Max summary diff $1.39 \times 10^{-9}$, additivity residual $1.33 \times 10^{-14}$ |
-| Baseline fresh re-training | **Documented** | 4/8 exact row-level reproduction; 2/8 stochastic variance; 2/8 resource-bounded (see [docs/BASELINES_AND_PROTOCOL.md](docs/BASELINES_AND_PROTOCOL.md)) |
+| Baseline fresh re-training | **Documented outcomes** | 4/8 exact row-level reproduction; 2/8 stochastic variance; 2/8 resource-bounded (see [docs/BASELINES_AND_PROTOCOL.md](docs/BASELINES_AND_PROTOCOL.md)) |
 
 Full environment details and compatibility notes (including the `scikit-learn==1.6.1` pin for `.joblib` heads and `weights_only=True` for `.pt` checkpoints) are documented in [docs/DEPENDENCY_NOTES.md](docs/DEPENDENCY_NOTES.md) and [docs/REPRODUCIBILITY_STATUS.md](docs/REPRODUCIBILITY_STATUS.md).
 
@@ -128,5 +130,5 @@ The authoritative Equal-$K$ ranking controls in `results/per_row_predictions/PRE
 ## License, Data Provenance, and Citation
 
 - **Software License:** Original GeoAgent source code and contributor-authored scripts are released under the [MIT License](LICENSE) (Copyright © 2026 GeoAgent contributors).
-- **Data & Baseline Provenance:** Source incident records originate from public [PHMSA Source Data](https://www.phmsa.dot.gov/data-and-statistics/pipeline/source-data). The eight adapted baseline scripts are AI-assisted independent implementations from the published method descriptions, not official upstream repositories. Complete provenance and scope notes are provided in [docs/DATA_AND_BASELINE_RIGHTS.md](docs/DATA_AND_BASELINE_RIGHTS.md).
+- **Data & Baseline Provenance:** Source incident records originate from public [PHMSA Source Data](https://www.phmsa.dot.gov/data-and-statistics/pipeline/source-data). The eight adapted baseline scripts are independent research adaptations of published methods, developed with AI assistance and author validation; original publications provide the methodological references. Complete provenance and scope notes are provided in [docs/DATA_AND_BASELINE_RIGHTS.md](docs/DATA_AND_BASELINE_RIGHTS.md).
 - **Citation:** Please cite this repository using [CITATION.cff](CITATION.cff) and cite the original method papers when using any adapted baseline.

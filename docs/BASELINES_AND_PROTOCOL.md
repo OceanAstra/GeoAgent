@@ -1,6 +1,6 @@
 # Eight Adapted External Baselines: Protocol and Reproduction Status
 
-The eight baseline implementations under `experiments/baselines_8_adapted/code/baselines_fixed/*/train.py` were independently implemented with AI assistance and author validation from the published method descriptions, and adapted to the shared 13-feature six-class incident-record protocol. They are not official upstream implementations; please cite the original publications for each method.
+The eight baseline implementations under `experiments/baselines_8_adapted/code/baselines_fixed/*/train.py` were independently implemented with AI assistance and author validation from the published method descriptions, and adapted to the shared 13-feature six-class incident-record protocol. These research adaptations complement the original publications, which should be cited for each method.
 
 ## Shared Data Protocol
 
@@ -33,7 +33,7 @@ python experiments/baselines_8_adapted/code/baselines_fixed/CIC/train.py
 
 `rq1f_build_baseline_data.py` builds `experiments/baselines_8_adapted/data/baseline_data_13d/` and `baseline_data_9d/` from the included development manifest. Each `train.py` resolves that default path automatically (overridable via `RQ1_DATA_DIR`).
 
-## Observed Fresh Re-Training Status
+## Fresh Training Results and Compute Requirements
 
 Verified on Linux x86_64 with the pinned baseline stack (Python 3.12.3, PyTorch 2.5.1+cu124, TensorFlow 2.21.0, LightGBM 4.6.0):
 
